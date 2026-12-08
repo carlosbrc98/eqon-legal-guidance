@@ -42,6 +42,7 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-primary-glow: var(--primary-glow);
+  --color-surface: var(--surface);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -78,31 +79,52 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.985 0.004 250);
-  --foreground: oklch(0.22 0.05 262);
+  --radius: 0.75rem;
+  --background: oklch(0.988 0.004 255);
+  --foreground: oklch(0.215 0.038 264);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.05 262);
+  --card-foreground: oklch(0.215 0.038 264);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.05 262);
-  --primary: oklch(0.32 0.11 262);
-  --primary-foreground: oklch(0.98 0.005 250);
-  --primary-glow: oklch(0.62 0.16 235);
-  --secondary: oklch(0.95 0.015 250);
-  --secondary-foreground: oklch(0.28 0.08 262);
-  --muted: oklch(0.955 0.01 250);
-  --muted-foreground: oklch(0.5 0.03 258);
-  --accent: oklch(0.72 0.14 210);
+  --popover-foreground: oklch(0.215 0.038 264);
+  --primary: oklch(0.295 0.095 264);
+  --primary-foreground: oklch(0.985 0.006 250);
+  --primary-glow: oklch(0.555 0.158 246);
+  --secondary: oklch(0.955 0.012 252);
+  --secondary-foreground: oklch(0.28 0.075 264);
+  --muted: oklch(0.966 0.008 252);
+  --muted-foreground: oklch(0.49 0.028 258);
+  --accent: oklch(0.7 0.125 205);
   --accent-foreground: oklch(0.2 0.05 262);
+  --surface: oklch(0.978 0.006 255);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.015 255);
-  --input: oklch(0.9 0.015 255);
+  --border: oklch(0.905 0.013 255);
+  --input: oklch(0.895 0.013 255);
   --ring: oklch(0.55 0.14 245);
-  --ink: oklch(0.18 0.05 265);
-  --ink-foreground: oklch(0.96 0.01 250);
-  --gradient-brand: linear-gradient(120deg, var(--primary) 0%, var(--primary-glow) 60%, var(--accent) 100%);
-  --shadow-soft: 0 20px 40px -24px color-mix(in oklab, var(--primary) 35%, transparent);
+  --ink: oklch(0.175 0.045 264);
+  --ink-foreground: oklch(0.955 0.01 250);
+  --gradient-brand: linear-gradient(
+    118deg,
+    var(--primary) 0%,
+    var(--primary-glow) 58%,
+    var(--accent) 100%
+  );
+  --gradient-ink:
+    radial-gradient(
+      70rem 42rem at 82% -20%,
+      color-mix(in oklab, var(--primary-glow) 42%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      48rem 32rem at 8% 120%,
+      color-mix(in oklab, var(--accent) 24%, transparent),
+      transparent 70%
+    );
+  --shadow-soft: 0 24px 48px -28px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-lift:
+    0 34px 64px -32px color-mix(in oklab, var(--primary) 42%, transparent),
+    0 5px 16px -10px color-mix(in oklab, var(--primary) 24%, transparent);
+  --shadow-glow: 0 28px 70px -32px color-mix(in oklab, var(--primary-glow) 60%, transparent);
 }
 
 @layer base {
@@ -110,19 +132,68 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3 {
+
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary-glow) 28%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @utility bg-brand {
   background-image: var(--gradient-brand);
+}
+@utility bg-brand-ink {
+  background-color: var(--ink);
+  background-image: var(--gradient-ink);
 }
 @utility text-brand {
   background-image: var(--gradient-brand);
@@ -131,4 +202,117 @@
 }
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
+}
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Soft blueprint grid, masked so it fades out towards the bottom. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--primary) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 20%, transparent 85%);
+}
+
+@utility bg-mesh {
+  background-image:
+    radial-gradient(
+      56rem 38rem at 88% -12%,
+      color-mix(in oklab, var(--primary-glow) 20%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      42rem 30rem at 2% -8%,
+      color-mix(in oklab, var(--accent) 14%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      46rem 30rem at 55% 118%,
+      color-mix(in oklab, var(--primary) 10%, transparent),
+      transparent 70%
+    );
+}
+
+@utility hairline {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+@utility card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+@layer utilities {
+  /* Progressive enhancement: browsers without scroll-driven animations keep content visible. */
+  .reveal {
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: reveal-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 24%;
+      }
+    }
+  }
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
 }

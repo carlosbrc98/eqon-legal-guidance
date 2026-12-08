@@ -12,23 +12,30 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteFooter, SiteHeader } from "../components/site-chrome";
+import { SiteFooter, SiteHeader, WhatsAppFab } from "../components/site-chrome";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+    <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-24">
+      <div aria-hidden className="bg-mesh absolute inset-0" />
+      <div className="relative max-w-md text-center">
+        <p className="text-brand font-display text-7xl font-semibold">404</p>
+        <h1 className="mt-4 text-2xl font-semibold text-primary">Página no encontrada</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          La página que buscas no existe o cambió de dirección.
         </p>
-        <div className="mt-6">
+        <div className="mt-7 flex flex-wrap justify-center gap-2">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary/90"
           >
-            Go home
+            Volver al inicio
+          </Link>
+          <Link
+            to="/servicios"
+            className="inline-flex h-10 items-center justify-center rounded-full border border-primary/15 bg-background px-5 text-sm font-medium text-primary transition-colors hover:bg-secondary"
+          >
+            Ver servicios
           </Link>
         </div>
       </div>
@@ -44,29 +51,31 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+    <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-24">
+      <div aria-hidden className="bg-mesh absolute inset-0" />
+      <div className="relative max-w-md text-center">
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-primary-glow">
+          Error inesperado
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <h1 className="mt-3 text-2xl font-semibold text-primary">Esta página no cargó</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Algo falló de nuestro lado. Puedes intentar de nuevo o volver al inicio.
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary/90"
           >
-            Try again
+            Intentar de nuevo
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex h-10 items-center justify-center rounded-full border border-primary/15 bg-background px-5 text-sm font-medium text-primary transition-colors hover:bg-secondary"
           >
-            Go home
+            Ir al inicio
           </a>
         </div>
       </div>
@@ -82,11 +91,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#0c1424" },
       { title: "Eqon Legal — Servicios legales digitales en Ecuador" },
-      { name: "description", content: "Propiedad intelectual, empresas, contratos, protección de datos, visados Ecuador–España y familia. Gestión 100% digital con honorarios cerrados." },
+      {
+        name: "description",
+        content:
+          "Propiedad intelectual, empresas, contratos, protección de datos, visados Ecuador–España y familia. Gestión 100% digital con honorarios cerrados.",
+      },
       { name: "author", content: "Eqon Legal" },
       { property: "og:title", content: "Eqon Legal" },
-      { property: "og:description", content: "Propiedad intelectual, empresas, contratos, protección de datos, visados Ecuador–España y familia. Gestión 100% digital con honorarios cerrados." },
+      {
+        property: "og:description",
+        content:
+          "Propiedad intelectual, empresas, contratos, protección de datos, visados Ecuador–España y familia. Gestión 100% digital con honorarios cerrados.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -97,7 +115,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap",
+      },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
@@ -127,11 +148,18 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a
+        href="#contenido"
+        className="sr-only rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+      >
+        Saltar al contenido
+      </a>
       <SiteHeader />
-      <main>
+      <main id="contenido">
         <Outlet />
       </main>
       <SiteFooter />
+      <WhatsAppFab />
     </QueryClientProvider>
   );
 }
