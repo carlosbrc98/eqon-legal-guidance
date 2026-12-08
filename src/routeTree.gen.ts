@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as ServiciosIndexRouteImport } from './routes/servicios.index'
+import { Route as ServiciosAreaIndexRouteImport } from './routes/servicios.$area.index'
+import { Route as ServiciosAreaCodigoRouteImport } from './routes/servicios.$area.$codigo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosIndexRoute = ServiciosIndexRouteImport.update({
+  id: '/servicios/',
+  path: '/servicios/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosAreaIndexRoute = ServiciosAreaIndexRouteImport.update({
+  id: '/servicios/$area/',
+  path: '/servicios/$area/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosAreaCodigoRoute = ServiciosAreaCodigoRouteImport.update({
+  id: '/servicios/$area/$codigo',
+  path: '/servicios/$area/$codigo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
+  '/servicios/': typeof ServiciosIndexRoute
+  '/servicios/$area/$codigo': typeof ServiciosAreaCodigoRoute
+  '/servicios/$area/': typeof ServiciosAreaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
+  '/servicios': typeof ServiciosIndexRoute
+  '/servicios/$area/$codigo': typeof ServiciosAreaCodigoRoute
+  '/servicios/$area': typeof ServiciosAreaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
+  '/servicios/': typeof ServiciosIndexRoute
+  '/servicios/$area/$codigo': typeof ServiciosAreaCodigoRoute
+  '/servicios/$area/': typeof ServiciosAreaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contacto'
+    | '/servicios/'
+    | '/servicios/$area/$codigo'
+    | '/servicios/$area/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contacto'
+    | '/servicios'
+    | '/servicios/$area/$codigo'
+    | '/servicios/$area'
+  id:
+    | '__root__'
+    | '/'
+    | '/contacto'
+    | '/servicios/'
+    | '/servicios/$area/$codigo'
+    | '/servicios/$area/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactoRoute: typeof ContactoRoute
+  ServiciosIndexRoute: typeof ServiciosIndexRoute
+  ServiciosAreaCodigoRoute: typeof ServiciosAreaCodigoRoute
+  ServiciosAreaIndexRoute: typeof ServiciosAreaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/': {
+      id: '/servicios/'
+      path: '/servicios'
+      fullPath: '/servicios/'
+      preLoaderRoute: typeof ServiciosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/$area/': {
+      id: '/servicios/$area/'
+      path: '/servicios/$area'
+      fullPath: '/servicios/$area/'
+      preLoaderRoute: typeof ServiciosAreaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/$area/$codigo': {
+      id: '/servicios/$area/$codigo'
+      path: '/servicios/$area/$codigo'
+      fullPath: '/servicios/$area/$codigo'
+      preLoaderRoute: typeof ServiciosAreaCodigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactoRoute: ContactoRoute,
+  ServiciosIndexRoute: ServiciosIndexRoute,
+  ServiciosAreaCodigoRoute: ServiciosAreaCodigoRoute,
+  ServiciosAreaIndexRoute: ServiciosAreaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
