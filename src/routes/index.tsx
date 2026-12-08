@@ -141,7 +141,7 @@ function Index() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-glow opacity-70" />
                 <span className="relative inline-flex size-2 rounded-full bg-primary-glow" />
               </span>
-              LegalTech · Ecuador – España
+              LegalTech · Ecuador
             </p>
             <h1 className="animate-fade-up mt-6 max-w-2xl text-[clamp(2.7rem,6vw,4.5rem)] font-semibold leading-[1.02] text-primary [animation-delay:80ms]">
               Derecho sin fricciones, <span className="text-brand italic">sin burocracia.</span>
@@ -184,7 +184,7 @@ function Index() {
               </li>
               <li className="inline-flex items-center gap-2">
                 <Globe2 className="size-4 text-primary-glow" aria-hidden />
-                Ecuador – España
+                Ecuador
               </li>
             </ul>
           </div>

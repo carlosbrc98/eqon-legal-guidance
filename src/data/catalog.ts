@@ -29,7 +29,7 @@ export const areas: Area[] = [
     "slug": "movilidad-visados",
     "prefix": "MV",
     "name": "Movilidad Internacional y Visados",
-    "authority": "Ecuador – España",
+    "authority": "Ecuador",
     "description": "Asesoría jurídica migratoria, estructuración de expedientes y gestión consular para empresas, profesionales y particulares."
   },
   {

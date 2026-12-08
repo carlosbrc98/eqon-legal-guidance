@@ -19,6 +19,13 @@ function NotFoundComponent() {
     <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-24">
       <div aria-hidden className="bg-mesh absolute inset-0" />
       <div className="relative max-w-md text-center">
+        <img
+          src="/logo.png"
+          alt="Eqon Legal"
+          width={320}
+          height={265}
+          className="mx-auto mb-6 h-14 w-auto"
+        />
         <p className="text-brand font-display text-7xl font-semibold">404</p>
         <h1 className="mt-4 text-2xl font-semibold text-primary">Página no encontrada</h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -54,6 +61,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-24">
       <div aria-hidden className="bg-mesh absolute inset-0" />
       <div className="relative max-w-md text-center">
+        <img
+          src="/logo.png"
+          alt="Eqon Legal"
+          width={320}
+          height={265}
+          className="mx-auto mb-6 h-14 w-auto"
+        />
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-primary-glow">
           Error inesperado
         </p>

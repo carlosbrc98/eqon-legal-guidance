@@ -83,7 +83,7 @@ function Contacto() {
               Factura electrónica SRI
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-background/70 px-3 py-1.5 font-medium text-primary backdrop-blur">
-              Ecuador – España
+              Ecuador
             </span>
           </div>
         </div>

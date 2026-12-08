@@ -45,6 +45,10 @@ repositorio es `bun.lock`.
 ## Estructura
 
 ```text
+public/
+  logo.png             # símbolo EQON (header, 404 y menú móvil)
+  logo_title.png       # lockup Eqon Legal (footer)
+  favicon.svg
 src/
   routes/              # una ruta por archivo (TanStack Router)
     __root.tsx         # shell: header, footer, 404 y error

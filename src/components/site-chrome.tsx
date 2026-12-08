@@ -22,13 +22,13 @@ const navLinkActive = "rounded-full px-3 py-2 text-sm font-medium text-primary b
 export function Logo() {
   return (
     <Link to="/" className="group flex items-center gap-2.5" aria-label="Eqon Legal, inicio">
-      <span className="relative grid size-10 place-items-center overflow-hidden rounded-xl bg-ink text-primary-foreground shadow-soft">
-        <span
-          aria-hidden
-          className="absolute -right-2 -top-2 size-7 rounded-full bg-primary-glow opacity-90 blur-[6px]"
-        />
-        <span className="relative font-display text-xl font-semibold italic">e</span>
-      </span>
+      <img
+        src="/logo.png"
+        alt=""
+        width={320}
+        height={265}
+        className="h-9 w-auto transition-transform duration-300 group-hover:scale-105"
+      />
       <span className="flex flex-col leading-none">
         <span className="font-display text-xl font-semibold tracking-tight text-primary">eqon</span>
         <span className="mt-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.32em] text-muted-foreground transition-colors group-hover:text-primary-glow">
@@ -119,11 +119,14 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="flex w-[19.5rem] flex-col gap-0 p-0">
             <SheetHeader className="border-b px-5 py-5 text-left">
-              <SheetTitle className="font-display text-lg text-primary">
-                eqon <span className="text-brand italic">legal</span>
+              <SheetTitle className="flex items-center gap-2 font-display text-lg text-primary">
+                <img src="/logo.png" alt="" width={320} height={265} className="h-7 w-auto" />
+                <span>
+                  eqon <span className="text-brand italic">legal</span>
+                </span>
               </SheetTitle>
               <SheetDescription className="text-xs">
-                Asesoría legal digital · Ecuador – España
+                Asesoría legal digital · Ecuador
               </SheetDescription>
             </SheetHeader>
             <nav
@@ -217,9 +220,21 @@ export function SiteFooter() {
         <div className="relative mx-auto max-w-6xl px-5 py-16">
           <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
             <div>
-              <p className="font-display text-2xl font-semibold">
-                eqon <span className="italic text-white/70">legal</span>
-              </p>
+              <Link
+                to="/"
+                aria-label="Eqon Legal, inicio"
+                className="inline-flex rounded-2xl bg-white p-3 shadow-soft transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <img
+                  src="/logo_title.png"
+                  alt=""
+                  width={600}
+                  height={430}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-24 w-auto"
+                />
+              </Link>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
                 La línea legal del ecosistema{" "}
                 <a
